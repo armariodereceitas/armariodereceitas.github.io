@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+<html lang="pt-BR"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Encurtador de Links | Armário de Receitas</title>
@@ -552,7 +551,7 @@
         <p>Escolha o link, digite o parâmetro SRC e gere o link curto rastreado no GitHub Pages.</p>
       </div>
       <div class="header-actions">
-        <span id="connBadge" class="badge warn">Configure o Token</span>
+        <span id="connBadge" class="badge">Pronto para Publicar</span>
         <button type="button" class="btn btn-sec btn-sm" onclick="document.getElementById('guideBox').open = !document.getElementById('guideBox').open">Guia Rápido</button>
       </div>
     </header>
@@ -604,7 +603,7 @@
 
             <div class="deploy-row">
               <p class="hint" style="margin:0; max-width:340px;">Envia esta versão atualizada direto para <code>/admin.html</code> no repositório (sem incluir o token).</p>
-              <button type="button" id="btnDeploy" class="btn btn-green btn-sm" onclick="deployAdminPanel()">Atualizar /admin.html no GitHub</button>
+              <button type="button" id="btnDeploy" class="btn btn-green btn-sm" onclick="deployAdminPanel()" disabled="">Enviando...</button>
             </div>
           </div>
         </section>
@@ -681,7 +680,7 @@
             <div class="preview-row">
               <div style="min-width:0; flex:1;">
                 <div class="pv-lbl">Destino final com rastreamento (? ou &amp; automático)</div>
-                <div class="pv-val dest" id="outDestUrl">https://armariodereceitas.github.io</div>
+                <div class="pv-val dest" id="outDestUrl">https://armariodereceitas.github.io/</div>
               </div>
               <button type="button" class="btn btn-green btn-sm" onclick="copyText(document.getElementById('outDestUrl').textContent)">Copiar Direto</button>
             </div>
@@ -1412,5 +1411,6 @@
 
     loadState();
   </script>
-</body>
-</html>
+
+
+</body></html>
