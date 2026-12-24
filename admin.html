@@ -14,7 +14,6 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --primary: #7c3aed;
-      --primary-hover: #6d28d9;
       --accent: #38bdf8;
       --success: #10b981;
       --warning: #f59e0b;
@@ -32,171 +31,127 @@
       padding: 20px;
     }
 
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1180px; margin: 0 auto; }
 
     header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 18px 22px;
-      background: rgba(30, 41, 59, 0.85);
+      gap: 12px;
+      padding: 16px 20px;
+      background: rgba(30, 41, 59, 0.9);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      margin-bottom: 22px;
-      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      margin-bottom: 18px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), #ec4899);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      font-weight: 700;
-      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
-    }
-
-    .brand h1 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
+    .brand h1 { font-size: 1.2rem; font-weight: 700; }
     .brand h1 span { color: #a78bfa; }
+    .brand p { font-size: 0.82rem; color: var(--muted); }
 
-    .brand p {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .badge-status {
+    .badge {
       font-size: 0.78rem;
       padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.14);
       color: #6ee7b7;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       font-weight: 600;
     }
 
-    .badge-status.warn {
-      border-color: rgba(245, 158, 11, 0.35);
-      background: rgba(245, 158, 11, 0.12);
+    .badge.warn {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.14);
       color: #fcd34d;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: currentColor;
     }
 
     .grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
+      gap: 18px;
       align-items: start;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 920px) {
       .grid { grid-template-columns: 1fr; }
     }
 
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
+    .stack { display: flex; flex-direction: column; gap: 18px; }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
     }
 
-    .card-header {
+    .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
-    .card-title {
-      font-size: 1rem;
+    .card-title { font-size: 1rem; font-weight: 700; }
+
+    .step-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
       font-weight: 700;
-      display: flex;
-      align-items: center;
+      color: #e2e8f0;
+      margin-bottom: 8px;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .card-actions {
-      display: flex;
+    .step-num {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      margin-right: 6px;
     }
 
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--accent);
-      font-size: 0.8rem;
-      cursor: pointer;
-      text-decoration: underline;
-      padding: 2px 4px;
+    .step-block {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .link-btn:hover { color: #7dd3fc; }
-    .link-btn.danger-link { color: #fca5a5; }
+    .step-block:last-of-type {
+      border-bottom: none;
+      margin-bottom: 12px;
+      padding-bottom: 0;
+    }
 
-    .form-row {
+    .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 12px;
     }
 
     @media (max-width: 560px) {
-      .form-row { grid-template-columns: 1fr; }
+      .row-2 { grid-template-columns: 1fr; }
     }
 
-    .field { margin-bottom: 14px; }
-    .field:last-child { margin-bottom: 0; }
-
-    label {
+    label.small {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 500;
+      margin-bottom: 5px;
     }
 
     input[type="text"],
@@ -207,25 +162,25 @@
       background: var(--input);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 11px 13px;
+      padding: 11px 12px;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input:focus, select:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22);
     }
 
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
+    .input-src {
+      border-color: #ec4899 !important;
+      font-weight: 700;
+      font-size: 1rem !important;
     }
 
-    .input-wrap input { padding-right: 42px; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-wrap input { padding-right: 44px; }
 
     .eye-btn {
       position: absolute;
@@ -234,7 +189,7 @@
       border: none;
       color: var(--muted);
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 0.85rem;
       padding: 4px;
     }
 
@@ -247,16 +202,11 @@
       overflow: hidden;
     }
 
-    .slug-group:focus-within {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
-    }
-
     .slug-prefix {
       background: rgba(148, 163, 184, 0.08);
       color: var(--muted);
-      padding: 11px 12px;
-      font-size: 0.85rem;
+      padding: 11px 10px;
+      font-size: 0.82rem;
       border-right: 1px solid var(--border);
       white-space: nowrap;
       display: flex;
@@ -268,117 +218,32 @@
       border-radius: 0;
       background: transparent;
       box-shadow: none !important;
-      font-weight: 600;
+      font-weight: 700;
     }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.18s ease;
-    }
-
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .btn-primary {
-      width: 100%;
-      padding: 13px 18px;
-      font-size: 0.95rem;
-      background: linear-gradient(135deg, var(--primary), #db2777);
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
-    }
-
-    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
-
-    .btn-edit-mode {
-      background: linear-gradient(135deg, #d97706, #ea580c);
-      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.3);
-    }
-
-    .btn-secondary {
-      background: var(--card-soft);
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .btn-secondary:hover:not(:disabled) { border-color: #64748b; background: #263449; }
-
-    .btn-emerald {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.4);
-      color: #6ee7b7;
-    }
-
-    .btn-emerald:hover:not(:disabled) { background: rgba(16, 185, 129, 0.24); }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      border-radius: 8px;
-    }
-
-    .btn-icon {
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border-radius: 8px;
-      background: var(--input);
-      border: 1px solid var(--border);
-      color: var(--text);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      transition: all 0.15s;
-    }
-
-    .btn-icon:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-icon.edit:hover { border-color: var(--warning); color: var(--warning); }
-    .btn-icon.del:hover { border-color: var(--danger); color: var(--danger); background: rgba(239, 68, 68, 0.12); }
 
     .pages-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 9px;
+      margin-bottom: 10px;
     }
 
     .page-card {
       position: relative;
       background: var(--input);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 10px;
+      padding: 10px 12px;
       cursor: pointer;
-      transition: all 0.18s;
       text-align: left;
     }
 
-    .page-card:hover { border-color: #64748b; }
-
     .page-card.active {
       border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.08);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
+      background: rgba(56, 189, 248, 0.1);
     }
 
-    .page-card-title {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 3px;
-      padding-right: 18px;
-    }
-
+    .page-card-title { font-size: 0.85rem; font-weight: 700; padding-right: 20px; }
     .page-card-url {
       font-size: 0.74rem;
       color: var(--muted);
@@ -387,185 +252,190 @@
       text-overflow: ellipsis;
     }
 
-    .page-card-del {
+    .x-del {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      top: 6px;
+      right: 7px;
       background: none;
       border: none;
       color: var(--muted);
       cursor: pointer;
       font-size: 0.95rem;
-      line-height: 1;
       padding: 2px 5px;
-      border-radius: 6px;
     }
 
-    .page-card-del:hover { color: var(--danger); background: rgba(239, 68, 68, 0.15); }
+    .x-del:hover { color: var(--danger); }
 
-    .chips-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
 
     .chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: var(--input);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 10px 6px 12px;
-      font-size: 0.82rem;
+      padding: 5px 10px;
+      font-size: 0.8rem;
       cursor: pointer;
-      transition: all 0.15s;
       user-select: none;
     }
 
-    .chip:hover { border-color: #64748b; }
-
     .chip.active {
       border-color: #ec4899;
-      background: rgba(236, 72, 153, 0.14);
+      background: rgba(236, 72, 153, 0.18);
       color: #fbcfe8;
+      font-weight: 600;
     }
 
-    .chip small { color: var(--muted); font-size: 0.73rem; }
-
-    .chip-del {
-      background: rgba(148, 163, 184, 0.12);
+    .chip-x {
+      background: none;
       border: none;
       color: var(--muted);
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      font-size: 0.78rem;
-      line-height: 1;
       cursor: pointer;
+      font-size: 0.88rem;
+      margin-left: 2px;
+      line-height: 1;
+    }
+
+    .chip-x:hover { color: var(--danger); }
+
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
     }
 
-    .chip-del:hover { background: var(--danger); color: #fff; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, var(--primary), #db2777);
+      color: #fff;
+    }
+
+    .btn-edit {
+      background: linear-gradient(135deg, #d97706, #ea580c);
+    }
+
+    .btn-sec {
+      background: var(--card-soft);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-sec:hover { border-color: #64748b; }
+
+    .btn-green {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .link-btn.red { color: #fca5a5; }
 
     .preview-box {
       background: var(--input);
       border: 1px dashed #475569;
-      border-radius: 12px;
-      padding: 13px 14px;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .preview-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
 
-    .preview-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin-bottom: 2px;
+    .preview-row + .preview-row {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #1e293b;
     }
 
-    .preview-url {
+    .pv-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .pv-val {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      color: #e2e8f0;
+      color: #f8fafc;
       word-break: break-all;
     }
+    .pv-val.dest { color: #6ee7b7; font-size: 0.8rem; font-weight: 500; }
 
     .alert {
       display: none;
-      margin-top: 14px;
-      padding: 13px 15px;
-      border-radius: 12px;
-      font-size: 0.85rem;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
       border: 1px solid transparent;
     }
 
     .alert.show { display: block; }
-
-    .alert-success {
-      background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(16, 185, 129, 0.4);
-      color: #a7f3d0;
-    }
-
-    .alert-error {
-      background: rgba(239, 68, 68, 0.12);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-    }
-
-    .alert-info {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: rgba(56, 189, 248, 0.4);
-      color: #bae6fd;
-    }
+    .alert-success { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.45); color: #a7f3d0; }
+    .alert-error { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.45); color: #fecaca; }
+    .alert-info { background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.45); color: #bae6fd; }
 
     .links-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      max-height: 460px;
+      gap: 9px;
+      max-height: 500px;
       overflow-y: auto;
-      padding-right: 2px;
     }
 
     .link-item {
       background: var(--input);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 10px;
+      padding: 11px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .link-meta { min-width: 0; flex: 1; }
-
-    .link-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 3px;
-      flex-wrap: wrap;
-    }
-
-    .slug-badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: #fff;
-    }
+    .slug-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .slug-name { font-family: ui-monospace, Menlo, monospace; font-weight: 700; font-size: 0.9rem; }
 
     .tag {
       font-size: 0.68rem;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-weight: 600;
-      background: rgba(124, 58, 237, 0.2);
-      color: #c4b5fd;
-      border: 1px solid rgba(124, 58, 237, 0.35);
-    }
-
-    .tag.checkout {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.35);
-    }
-
-    .tag.pv {
+      padding: 2px 6px;
+      border-radius: 5px;
       background: rgba(56, 189, 248, 0.16);
       color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 600;
     }
+
+    .tag.ck { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .tag.src { background: rgba(236, 72, 153, 0.16); color: #f9a8d4; border-color: rgba(236, 72, 153, 0.35); }
 
     .short-href {
       display: block;
@@ -575,364 +445,286 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .short-href:hover { text-decoration: underline; }
-
-    .dest-text {
-      font-size: 0.74rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       margin-top: 2px;
     }
 
-    .item-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 28px 16px;
-      color: var(--muted);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      font-size: 0.85rem;
-    }
-
-    .quick-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .quick-item {
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .quick-info { min-width: 0; flex: 1; }
-    .quick-title { font-size: 0.82rem; font-weight: 600; color: var(--text); }
-    .quick-val {
-      font-size: 0.75rem;
+    .dest-small {
+      font-size: 0.72rem;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .deploy-box {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .actions { display: flex; gap: 5px; flex-shrink: 0; }
 
-    .deploy-box p {
-      font-size: 0.78rem;
-      color: var(--muted);
-      max-width: 340px;
-    }
+    .hint { font-size: 0.76rem; color: var(--muted); margin-top: 5px; }
+    .hidden { display: none !important; }
 
     details.guide {
       background: var(--card-soft);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 20px;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
     }
 
-    details.guide summary {
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: #c4b5fd;
-      list-style: none;
+    details.guide summary { cursor: pointer; font-weight: 700; color: #c4b5fd; }
+    details.guide ol { margin-top: 10px; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; }
+
+    code { background: var(--input); color: #7dd3fc; padding: 1px 5px; border-radius: 5px; font-size: 0.8rem; }
+
+    .deploy-row {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-    }
-
-    details.guide ol {
-      margin-top: 12px;
-      padding-left: 20px;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    code {
-      background: var(--input);
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      color: #7dd3fc;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     footer {
-      margin-top: 26px;
-      padding: 16px 20px;
-      background: rgba(30, 41, 59, 0.6);
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: rgba(30, 41, 59, 0.65);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       font-size: 0.8rem;
       color: var(--muted);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
-    footer strong { color: #e2e8f0; }
-
-    .modal-overlay {
+    .modal-bg {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(4px);
+      background: rgba(2, 6, 23, 0.8);
       z-index: 999;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
 
-    .modal-overlay.show { display: flex; }
+    .modal-bg.show { display: flex; }
 
     .modal {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       width: 100%;
-      max-width: 440px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      max-width: 420px;
+      padding: 20px;
     }
 
-    .modal h3 { font-size: 1.05rem; margin-bottom: 14px; }
-
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 18px;
-    }
+    .modal h3 { margin-bottom: 12px; font-size: 1rem; }
+    .modal-ft { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: 20px;
+      right: 20px;
       background: #10b981;
       color: #052e16;
       font-weight: 700;
-      font-size: 0.85rem;
-      padding: 10px 16px;
-      border-radius: 10px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      font-size: 0.84rem;
+      padding: 10px 15px;
+      border-radius: 9px;
       opacity: 0;
-      transform: translateY(10px);
       pointer-events: none;
-      transition: all 0.25s ease;
+      transition: opacity 0.2s;
       z-index: 1000;
     }
 
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    .hint {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-
-    .hidden { display: none !important; }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="brand">
-        <div class="brand-icon">🔗</div>
-        <div>
-          <h1>Encurtador de Links <span>| Armário de Receitas</span></h1>
-          <p>Painel Serverless GitHub Pages • Integrado à Cakto (UTM + ?src=)</p>
-        </div>
+        <h1>Encurtador de Links <span>| Armário de Receitas</span></h1>
+        <p>Escolha o link, digite o parâmetro SRC e gere o link curto rastreado no GitHub Pages.</p>
       </div>
       <div class="header-actions">
-        <span id="connBadge" class="badge-status warn"><span class="dot"></span> Configure o Token</span>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleGuide()">❓ Guia Rápido</button>
+        <span id="connBadge" class="badge warn">Configure o Token</span>
+        <button type="button" class="btn btn-sec btn-sm" onclick="document.getElementById('guideBox').open = !document.getElementById('guideBox').open">Guia Rápido</button>
       </div>
     </header>
 
-    <details id="quickGuide" class="guide">
-      <summary>📘 Guia de Instalação Rápida no GitHub Pages (Clique para abrir/fechar)</summary>
+    <details id="guideBox" class="guide">
+      <summary>Como colocar no ar e garantir o rastreamento na Cakto (clique para abrir)</summary>
       <ol>
-        <li>Confirme que o repositório possui o mesmo nome do seu usuário: <code>armariodereceitas/armariodereceitas.github.io</code>.</li>
-        <li>No GitHub, acesse <strong>Settings → Pages</strong>, selecione a branch <code>main</code> e pasta <code>/ (root)</code> e clique em <strong>Save</strong>.</li>
-        <li>Gere um <strong>Personal Access Token</strong> em <em>GitHub → Settings → Developer settings → Personal access tokens</em> (Classic com permissão <code>repo</code> ou Fine-Grained com <code>Contents: Read and write</code>).</li>
-        <li>Cole o Token abaixo (ele fica salvo apenas no <code>localStorage</code> do seu navegador, nunca vai para o código).</li>
-        <li>Como a sua Página de Vendas já usa o <code>index.html</code> da raiz, este painel roda separado em <code>https://armariodereceitas.github.io/admin.html</code> sem alterar sua página principal.</li>
-        <li>Para repassar UTMs da Página de Vendas até o checkout da Cakto, suba também o arquivo <code>repasse-utm-cakto.js</code> e adicione <code>&lt;script src="repasse-utm-cakto.js"&gt;&lt;/script&gt;</code> antes de <code>&lt;/body&gt;</code> no seu <code>index.html</code>.</li>
+        <li>Suba este arquivo no repositório <code>armariodereceitas/armariodereceitas.github.io</code> com o nome exato <code>admin.html</code>.</li>
+        <li>Não apague o <code>index.html</code> da raiz (ele é a sua página de vendas).</li>
+        <li>No painel da Cakto, adicione a URL da sua página de vendas (<code>https://armariodereceitas.github.io</code>) na aba <strong>Links</strong> do produto para habilitar o rastreamento externo.</li>
+        <li>Para links que apontam para a Página de Vendas, suba também <code>repasse-utm-v2.js</code> e cole <code>&lt;script src="repasse-utm-v2.js"&gt;&lt;/script&gt;</code> antes de <code>&lt;/body&gt;</code> no seu <code>index.html</code>.</li>
+        <li>Gere um Personal Access Token (Classic com permissão <code>repo</code>) na conta <code>armariodereceitas</code> e cole na Conexão GitHub abaixo.</li>
+        <li>Cada link novo criado no GitHub leva cerca de 30 a 60 segundos para sair do erro 404 inicial.</li>
       </ol>
     </details>
 
     <div class="grid">
       <div class="stack">
+        <!-- CONEXÃO GITHUB -->
         <section class="card">
-          <div class="card-header">
-            <div class="card-title">🔑 1. Conexão com o GitHub</div>
-            <div class="card-actions">
-              <button type="button" class="link-btn danger-link" onclick="resetGitHubDefaults()">Restaurar Padrão</button>
-              <button type="button" class="link-btn" onclick="toggleConnBody()">Mostrar/Ocultar</button>
+          <div class="card-head">
+            <div class="card-title">Conexão com o GitHub</div>
+            <div>
+              <button type="button" class="link-btn red" onclick="resetGitHubDefaults()" style="margin-right:10px;">Restaurar Padrão</button>
+              <button type="button" class="link-btn" onclick="document.getElementById('connBody').classList.toggle('hidden')">Mostrar/Ocultar</button>
             </div>
           </div>
 
           <div id="connBody">
-            <div class="form-row">
-              <div class="field">
-                <label for="ghOwner">Usuário ou Organização GitHub</label>
+            <div class="row-2" style="margin-bottom:10px;">
+              <div>
+                <label class="small" for="ghOwner">Usuário GitHub</label>
                 <input type="text" id="ghOwner" placeholder="armariodereceitas" autocomplete="off">
               </div>
-              <div class="field">
-                <label for="ghRepo">Nome do Repositório</label>
+              <div>
+                <label class="small" for="ghRepo">Repositório</label>
                 <input type="text" id="ghRepo" placeholder="armariodereceitas.github.io" autocomplete="off">
               </div>
             </div>
 
-            <div class="field">
-              <label for="ghToken">Token de Acesso Pessoal (GitHub PAT)</label>
+            <div>
+              <label class="small" for="ghToken">Token de Acesso Pessoal (GitHub PAT)</label>
               <div class="input-wrap">
                 <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off">
-                <button type="button" class="eye-btn" onclick="toggleTokenVisibility()" title="Mostrar/Ocultar Token">👁️</button>
+                <button type="button" class="eye-btn" onclick="toggleTokenVis()">Ver</button>
               </div>
-              <p class="hint">🔒 Salvo apenas no seu navegador (LocalStorage). Espaços e caracteres inválidos são removidos automaticamente.</p>
+              <p class="hint">O token fica salvo apenas no navegador (localStorage). Espaços ocultos são removidos automaticamente.</p>
             </div>
 
-            <div class="deploy-box">
-              <p><strong>Auto-Deploy do Painel:</strong> Envia/atualiza este arquivo direto para <code>/admin.html</code> no seu GitHub (sem incluir seu token).</p>
-              <button type="button" id="btnDeployAdmin" class="btn btn-emerald btn-sm" onclick="deployAdminPanel()">
-                ☁️ Enviar/Atualizar Painel no GitHub
-              </button>
+            <div class="deploy-row">
+              <p class="hint" style="margin:0; max-width:340px;">Envia esta versão atualizada direto para <code>/admin.html</code> no repositório (sem incluir o token).</p>
+              <button type="button" id="btnDeploy" class="btn btn-green btn-sm" onclick="deployAdminPanel()">Atualizar /admin.html no GitHub</button>
             </div>
           </div>
         </section>
 
+        <!-- GERADOR SIMPLIFICADO EM 3 PASSOS -->
         <section class="card">
-          <div class="card-header">
-            <div class="card-title" id="formTitle">⚡ 2. Criar ou Atualizar Link Curto</div>
-            <div class="card-actions">
-              <button type="button" id="btnCancelEdit" class="link-btn danger-link hidden" onclick="cancelEdit()">Cancelar Edição</button>
-            </div>
+          <div class="card-head">
+            <div class="card-title" id="formTitle">Criar Link Curto com SRC</div>
+            <button type="button" id="btnCancelEdit" class="link-btn red hidden" onclick="cancelEdit()">Cancelar Edição</button>
           </div>
 
-          <div class="field">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <label style="margin:0;">Páginas do Funil (Cakto / Armário de Receitas)</label>
+          <!-- PASSO 1: ESCOLHER LINK -->
+          <div class="step-block">
+            <div class="step-label">
+              <span><span class="step-num">1</span>Escolha ou cole o link de destino</span>
               <div>
-                <button type="button" class="link-btn" onclick="resetDefaultPages()" style="margin-right:8px;">Restaurar</button>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="openAddPageModal()">+ Nova Página</button>
+                <button type="button" class="link-btn" onclick="resetPages()" style="margin-right:8px;">Restaurar</button>
+                <button type="button" class="btn btn-sec btn-sm" onclick="openAddPageModal()">+ Salvar Link</button>
               </div>
             </div>
             <div id="pagesGrid" class="pages-grid"></div>
+            <label class="small" for="baseUrlInput">URL base selecionada (ou cole qualquer link da Cakto, Hotmart, Kiwify ou afiliado):</label>
+            <input type="url" id="baseUrlInput" placeholder="https://armariodereceitas.github.io" oninput="onBaseUrlManual()">
           </div>
 
-          <div class="field">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <label style="margin:0;">Canais de Origem (Preenche Slug + Rastreamento)</label>
+          <!-- PASSO 2: PARÂMETRO SRC -->
+          <div class="step-block">
+            <div class="step-label">
+              <span><span class="step-num">2</span>Digite ou clique no parâmetro SRC</span>
+              <button type="button" class="btn btn-sec btn-sm" onclick="openAddChannelModal()">+ Nova Sigla</button>
+            </div>
+            <div class="row-2">
               <div>
-                <button type="button" class="link-btn" onclick="resetDefaultChannels()" style="margin-right:8px;">Restaurar</button>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="openAddChannelModal()">+ Nova Rede</button>
+                <label class="small" for="srcInput">Parâmetro SRC (origem da venda)</label>
+                <input type="text" id="srcInput" class="input-src" placeholder="Ex: ig, tiktok, reels01, bio-yt" oninput="onSrcChange()">
+              </div>
+              <div>
+                <label class="small" for="trackMode">Parâmetros enviados</label>
+                <select id="trackMode" onchange="recomputeAll(false)">
+                  <option value="src_utm">SRC + utm_source (Cakto recomendado)</option>
+                  <option value="src">Apenas SRC (src=...)</option>
+                  <option value="src_sck_utm">SRC + SCK + utm_source (Cakto/Hotmart)</option>
+                </select>
               </div>
             </div>
-            <div id="channelsWrap" class="chips-wrap"></div>
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="trackMode">Modo de Rastreamento (Cakto)</label>
-              <select id="trackMode" onchange="applyTrackingUpdate()">
-                <option value="both">Cakto Completo (?utm_source= e &amp;src=)</option>
-                <option value="utm">Apenas UTM Cakto (?utm_source=)</option>
-                <option value="src">Apenas SRC (?src=)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="slugInput">Slug Final (Nome curto após a barra)</label>
-              <div class="slug-group">
-                <span class="slug-prefix" id="slugPrefix">armariodereceitas.github.io/</span>
-                <input type="text" id="slugInput" placeholder="ex: tiktok ou checkout-ig" oninput="onSlugManualEdit()">
-              </div>
+            <div id="chipsWrap" class="chips"></div>
+            <div style="margin-top:10px;">
+              <label class="small" for="campaignInput">utm_campaign (opcional — deixe vazio se não precisar)</label>
+              <input type="text" id="campaignInput" placeholder="Ex: receitas-saudaveis ou blackfriday" oninput="recomputeAll(false)">
             </div>
           </div>
 
-          <div class="field">
-            <label for="destUrl">Link de Destino Completo (Com Rastreamento)</label>
-            <input type="url" id="destUrl" placeholder="https://pay.cakto.com.br/327qgm9_1532860?utm_source=tiktok&src=tiktok" oninput="updatePreview()">
+          <!-- PASSO 3: SLUG DO LINK CURTO -->
+          <div class="step-block">
+            <div class="step-label">
+              <span><span class="step-num">3</span>Nome curto após a barra (Slug)</span>
+            </div>
+            <div class="slug-group">
+              <span class="slug-prefix" id="slugPrefix">armariodereceitas.github.io/</span>
+              <input type="text" id="slugInput" placeholder="Ex: ig ou checkout-ig" oninput="onSlugManual()">
+            </div>
+            <p class="hint">Deixe o slug curto para redes sociais. O sistema bloqueia nomes reservados como <code>index</code> e <code>admin</code>.</p>
           </div>
 
+          <!-- PRÉVIA DOS DOIS LINKS -->
           <div class="preview-box">
-            <div style="min-width:0; flex:1;">
-              <div class="preview-label">Seu link encurtado final será:</div>
-              <div class="preview-url" id="finalShortUrl">https://armariodereceitas.github.io/</div>
+            <div class="preview-row">
+              <div style="min-width:0; flex:1;">
+                <div class="pv-lbl">Link curto para divulgar</div>
+                <div class="pv-val" id="outShortUrl">https://armariodereceitas.github.io/</div>
+              </div>
+              <button type="button" class="btn btn-sec btn-sm" onclick="copyText(document.getElementById('outShortUrl').textContent)">Copiar Curto</button>
             </div>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="copyText(document.getElementById('finalShortUrl').textContent)">📋 Copiar</button>
+            <div class="preview-row">
+              <div style="min-width:0; flex:1;">
+                <div class="pv-lbl">Destino final com rastreamento (? ou &amp; automático)</div>
+                <div class="pv-val dest" id="outDestUrl">https://armariodereceitas.github.io</div>
+              </div>
+              <button type="button" class="btn btn-green btn-sm" onclick="copyText(document.getElementById('outDestUrl').textContent)">Copiar Direto</button>
+            </div>
           </div>
 
-          <button type="button" id="btnPublish" class="btn btn-primary" onclick="publishLink()">
-            🚀 Criar e Publicar Link no GitHub
-          </button>
-
+          <button type="button" id="btnPublish" class="btn btn-primary" onclick="publishLink()">Publicar Link Curto no GitHub</button>
           <div id="statusBox" class="alert"></div>
         </section>
       </div>
 
+      <!-- COLUNA DIREITA: HISTÓRICO -->
       <div class="stack">
         <section class="card">
-          <div class="card-header">
-            <div class="card-title">📂 Meus Links Criados</div>
-            <button type="button" id="btnSync" class="btn btn-secondary btn-sm" onclick="syncFromGitHub()">🔄 Sincronizar</button>
+          <div class="card-head">
+            <div class="card-title">Meus Links Criados</div>
+            <button type="button" id="btnSync" class="btn btn-sec btn-sm" onclick="syncFromGitHub()">Sincronizar</button>
           </div>
-          <p class="hint" style="margin-top:-8px; margin-bottom:14px;">
-            Links salvos de forma persistente (não somem ao recarregar). Use <strong>✏️</strong> para atualizar o destino ou <strong>🗑️</strong> para apagar do GitHub.
-          </p>
+          <p class="hint" style="margin-top:-6px; margin-bottom:12px;">Os links ficam salvos no navegador e não somem ao recarregar a página. Clique em Editar para trocar o destino ou SRC. Clique em Apagar para remover a pasta no GitHub.</p>
           <div id="linksList" class="links-list"></div>
         </section>
 
         <section class="card">
-          <div class="card-header">
-            <div class="card-title">📌 Links Oficiais &amp; Contatos Rápidos</div>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="openAddQuickModal()">+ Contato/Link</button>
+          <div class="card-head">
+            <div class="card-title">Links Originais para Copiar</div>
+            <button type="button" class="btn btn-sec btn-sm" onclick="openAddQuickModal()">+ Adicionar</button>
           </div>
-          <div id="quickList" class="quick-list"></div>
+          <div id="quickList" class="links-list" style="max-height:260px;"></div>
         </section>
       </div>
     </div>
 
     <footer>
-      <div><strong>⚠️ Regra do Domínio Raiz:</strong> Para os links funcionarem no formato curto <code>https://{usuario}.github.io/{slug}</code>, o nome do repositório deve ser idêntico ao nome do usuário seguido de <code>.github.io</code> (neste projeto: <code>armariodereceitas.github.io</code>).</div>
-      <div><strong>⏱️ Tempo de Propagação (Erro 404 inicial):</strong> Todo link criado ou editado leva de <strong>30 a 60 segundos</strong> para ser compilado pelo GitHub Pages. Se abrir erro 404 logo após criar, aguarde 1 minuto e pressione <code>Ctrl + F5</code>.</div>
+      <div><strong>Atenção Afiliados:</strong> Se o link base já tiver <code>?affiliate=</code> ou outro <code>?</code>, o painel usa <code>&amp;src=</code> automaticamente para não quebrar sua comissão.</div>
+      <div><strong>Regra do GitHub Pages:</strong> O repositório precisa ter o nome exato <code>{usuario}.github.io</code> para links curtos na raiz. Novos links levam cerca de 30 a 60 segundos para ativar.</div>
     </footer>
   </div>
 
-  <div id="modalOverlay" class="modal-overlay" onclick="if(event.target===this) closeModal()">
+  <!-- MODAL -->
+  <div id="modalBg" class="modal-bg" onclick="if(event.target===this) closeModal()">
     <div class="modal">
       <h3 id="modalTitle">Modal</h3>
       <div id="modalBody"></div>
-      <div class="modal-footer" id="modalFooter"></div>
+      <div class="modal-ft" id="modalFt"></div>
     </div>
   </div>
 
@@ -943,776 +735,682 @@
       owner: 'armariodereceitas',
       repo: 'armariodereceitas.github.io',
       pages: [
-        { id: 'pv', label: '📄 Página de Vendas', prefix: 'pv', type: 'pv', url: 'https://armariodereceitas.github.io' },
-        { id: 'checkout', label: '💳 Checkout Cakto', prefix: 'checkout', type: 'checkout', url: 'https://pay.cakto.com.br/327qgm9_1532860' }
+        { id: 'pv', label: 'Página de Vendas', prefix: '', type: 'pv', url: 'https://armariodereceitas.github.io' },
+        { id: 'ck', label: 'Checkout Cakto', prefix: 'checkout', type: 'checkout', url: 'https://pay.cakto.com.br/327qgm9_1532860' }
       ],
       channels: [
-        { name: 'TikTok', slug: 'tiktok' },
-        { name: 'Instagram', slug: 'ig' },
-        { name: 'Pinterest', slug: 'pint' },
-        { name: 'YouTube', slug: 'yt' },
-        { name: 'Facebook', slug: 'fb' },
-        { name: 'Kwai', slug: 'kwai' },
-        { name: 'WhatsApp', slug: 'whats' },
-        { name: 'E-mail', slug: 'email' }
+        { label: 'Instagram', src: 'ig' },
+        { label: 'TikTok', src: 'tiktok' },
+        { label: 'Pinterest', src: 'pint' },
+        { label: 'YouTube', src: 'yt' },
+        { label: 'Facebook', src: 'fb' },
+        { label: 'Kwai', src: 'kwai' },
+        { label: 'WhatsApp', src: 'whats' },
+        { label: 'E-mail', src: 'email' }
       ],
-      quickItems: [
-        { id: 'q1', title: '📄 Página de Vendas (GitHub Pages)', value: 'https://armariodereceitas.github.io' },
-        { id: 'q2', title: '💳 Checkout Oficial Cakto', value: 'https://pay.cakto.com.br/327qgm9_1532860' }
+      quick: [
+        { id: 'q1', title: 'Página de Vendas (GitHub)', value: 'https://armariodereceitas.github.io' },
+        { id: 'q2', title: 'Checkout Cakto', value: 'https://pay.cakto.com.br/327qgm9_1532860' }
       ]
     };
 
-    const RESERVED_SLUGS = new Set([
-      '', 'admin', 'admin.html', 'index', 'index.html',
-      'assets', 'img', 'images', 'css', 'js', 'fonts', 'media', 'videos', '.github'
-    ]);
+    const RESERVED = new Set(['', 'admin', 'admin.html', 'index', 'index.html', 'assets', 'img', 'images', 'css', 'js', 'fonts', 'media', 'videos', '.github']);
 
-    const STORAGE = {
+    const KEY = {
       owner: 'gh_owner',
       repo: 'gh_repo',
       token: 'gh_token',
-      pages: 'armario_cakto_pages_v1',
-      channels: 'armario_cakto_channels_v1',
-      links: 'armario_cakto_links_v1',
-      quick: 'armario_cakto_quick_v1',
-      trackMode: 'armario_cakto_track_mode_v1'
+      pages: 'armario_v2_pages',
+      channels: 'armario_v2_channels',
+      links: 'armario_v2_links',
+      quick: 'armario_v2_quick',
+      mode: 'armario_v2_mode'
     };
 
-    let pages = [];
-    let channels = [];
-    let savedLinks = [];
-    let quickItems = [];
-    let selectedPageId = 'pv';
-    let selectedChannelSlug = '';
+    let pages = [], channels = [], savedLinks = [], quickItems = [];
+    let activePageId = 'pv';
+    let slugEditedManually = false;
     let editingSlug = null;
 
-    function sanitizeToken(raw) {
-      return (raw || '').replace(/[^\x21-\x7E]/g, '').trim();
-    }
+    function cleanToken(v) { return (v || '').replace(/[^\x21-\x7E]/g, '').trim(); }
 
-    function sanitizeSlug(raw) {
-      return (raw || '')
+    function cleanSlug(v) {
+      return (v || '')
         .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/\s+/g, '-')
-        .replace(/[^a-z0-9-_]/g, '')
+        .replace(/[^a-z0-9\-_]/g, '')
         .replace(/^-+|-+$/g, '');
     }
 
-    function encodeBase64(str) { return btoa(unescape(encodeURIComponent(str))); }
-    function decodeBase64(b64) { return decodeURIComponent(escape(atob((b64 || '').replace(/\s/g, '')))); }
-
-    function escapeHtml(str) {
-      return (str || '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+    function cleanParamVal(v) {
+      return (v || '')
+        .trim()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/[^a-zA-Z0-9\-_]/g, '');
     }
 
-    function showToast(msg) {
+    function encB64(str) { return btoa(unescape(encodeURIComponent(str))); }
+    function decB64(b64) { return decodeURIComponent(escape(atob((b64 || '').replace(/\s/g, '')))); }
+
+    function esc(s) {
+      return (s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function toast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
-    async function copyText(text) {
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast('Copiado para a área de transferência!');
-      } catch {
+    async function copyText(txt) {
+      if (!txt) return;
+      try { await navigator.clipboard.writeText(txt); }
+      catch {
         const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast('Copiado!');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
       }
+      toast('Copiado!');
     }
 
-    function showStatus(type, htmlMsg) {
-      const box = document.getElementById('statusBox');
-      box.className = 'alert show alert-' + type;
-      box.innerHTML = htmlMsg;
+    function showStatus(type, html) {
+      const b = document.getElementById('statusBox');
+      b.className = 'alert show alert-' + type;
+      b.innerHTML = html;
     }
 
     function hideStatus() {
-      const box = document.getElementById('statusBox');
-      box.className = 'alert';
-      box.innerHTML = '';
+      const b = document.getElementById('statusBox');
+      b.className = 'alert';
+      b.innerHTML = '';
     }
 
-    function getBaseDomain() {
-      const owner = (document.getElementById('ghOwner').value || DEFAULTS.owner).trim();
-      const repo = (document.getElementById('ghRepo').value || DEFAULTS.repo).trim();
-      if (repo.toLowerCase() === (owner + '.github.io').toLowerCase()) {
-        return `https://${owner}.github.io`;
-      }
-      return `https://${owner}.github.io/${repo}`;
+    function baseDomain() {
+      const o = (document.getElementById('ghOwner').value || DEFAULTS.owner).trim();
+      const r = (document.getElementById('ghRepo').value || DEFAULTS.repo).trim();
+      if (r.toLowerCase() === (o + '.github.io').toLowerCase()) return `https://${o}.github.io`;
+      return `https://${o}.github.io/${r}`;
     }
 
-    function getAuthConfig() {
+    function authCfg() {
       const owner = document.getElementById('ghOwner').value.trim();
       const repo = document.getElementById('ghRepo').value.trim();
-      const token = sanitizeToken(document.getElementById('ghToken').value);
+      const token = cleanToken(document.getElementById('ghToken').value);
       document.getElementById('ghToken').value = token;
       return { owner, repo, token };
     }
 
-    function updateConnBadge() {
-      const { owner, repo, token } = getAuthConfig();
+    function updateBadge() {
+      const { owner, repo, token } = authCfg();
       const badge = document.getElementById('connBadge');
       if (owner && repo && token.length >= 10) {
-        badge.className = 'badge-status';
-        badge.innerHTML = '<span class="dot"></span> Pronto para Publicar';
+        badge.className = 'badge';
+        badge.textContent = 'Pronto para Publicar';
       } else {
-        badge.className = 'badge-status warn';
-        badge.innerHTML = '<span class="dot"></span> Configure o Token';
+        badge.className = 'badge warn';
+        badge.textContent = 'Configure o Token';
       }
     }
 
-    function toggleGuide() { const g = document.getElementById('quickGuide'); g.open = !g.open; }
-    function toggleConnBody() { document.getElementById('connBody').classList.toggle('hidden'); }
-    function toggleTokenVisibility() {
-      const inp = document.getElementById('ghToken');
-      inp.type = inp.type === 'password' ? 'text' : 'password';
+    function toggleTokenVis() {
+      const i = document.getElementById('ghToken');
+      i.type = i.type === 'password' ? 'text' : 'password';
     }
 
-    function loadAllState() {
-      const owner = localStorage.getItem(STORAGE.owner) || DEFAULTS.owner;
-      const repo = localStorage.getItem(STORAGE.repo) || DEFAULTS.repo;
-      const token = sanitizeToken(localStorage.getItem(STORAGE.token) || '');
-      const trackMode = localStorage.getItem(STORAGE.trackMode) || 'both';
-
-      document.getElementById('ghOwner').value = owner;
-      document.getElementById('ghRepo').value = repo;
-      document.getElementById('ghToken').value = token;
-      document.getElementById('trackMode').value = trackMode;
-
-      try { pages = JSON.parse(localStorage.getItem(STORAGE.pages)) || [...DEFAULTS.pages]; }
-      catch { pages = [...DEFAULTS.pages]; }
-      if (!pages.length) pages = [...DEFAULTS.pages];
-
-      try { channels = JSON.parse(localStorage.getItem(STORAGE.channels)) || [...DEFAULTS.channels]; }
-      catch { channels = [...DEFAULTS.channels]; }
-
-      try { savedLinks = JSON.parse(localStorage.getItem(STORAGE.links)) || []; }
-      catch { savedLinks = []; }
-
-      try { quickItems = JSON.parse(localStorage.getItem(STORAGE.quick)) || [...DEFAULTS.quickItems]; }
-      catch { quickItems = [...DEFAULTS.quickItems]; }
-
-      selectedPageId = pages[0]?.id || 'pv';
-
-      renderPages();
-      renderChannels();
-      renderLinks();
-      renderQuickItems();
-      applySelectedPageToForm(false);
-      updatePreview();
-      updateConnBadge();
-    }
-
-    function saveCredentials() {
-      const { owner, repo, token } = getAuthConfig();
-      localStorage.setItem(STORAGE.owner, owner);
-      localStorage.setItem(STORAGE.repo, repo);
-      localStorage.setItem(STORAGE.token, token);
-      updatePreview();
-      updateConnBadge();
+    function saveCreds() {
+      const { owner, repo, token } = authCfg();
+      localStorage.setItem(KEY.owner, owner);
+      localStorage.setItem(KEY.repo, repo);
+      localStorage.setItem(KEY.token, token);
+      updateBadge();
+      recomputeAll(false);
       renderLinks();
     }
 
     function resetGitHubDefaults() {
       document.getElementById('ghOwner').value = DEFAULTS.owner;
       document.getElementById('ghRepo').value = DEFAULTS.repo;
-      saveCredentials();
-      showToast('Usuário e repositório restaurados!');
+      saveCreds();
+      toast('Padrão restaurado!');
+    }
+
+    function loadState() {
+      document.getElementById('ghOwner').value = localStorage.getItem(KEY.owner) || DEFAULTS.owner;
+      document.getElementById('ghRepo').value = localStorage.getItem(KEY.repo) || DEFAULTS.repo;
+      document.getElementById('ghToken').value = cleanToken(localStorage.getItem(KEY.token) || '');
+      document.getElementById('trackMode').value = localStorage.getItem(KEY.mode) || 'src_utm';
+
+      try { pages = JSON.parse(localStorage.getItem(KEY.pages)) || [...DEFAULTS.pages]; } catch { pages = [...DEFAULTS.pages]; }
+      if (!pages.length) pages = [...DEFAULTS.pages];
+      try { channels = JSON.parse(localStorage.getItem(KEY.channels)) || [...DEFAULTS.channels]; } catch { channels = [...DEFAULTS.channels]; }
+      try { savedLinks = JSON.parse(localStorage.getItem(KEY.links)) || []; } catch { savedLinks = []; }
+      try { quickItems = JSON.parse(localStorage.getItem(KEY.quick)) || [...DEFAULTS.quick]; } catch { quickItems = [...DEFAULTS.quick]; }
+
+      activePageId = pages[0].id;
+      document.getElementById('baseUrlInput').value = pages[0].url;
+
+      renderPages();
+      renderChips();
+      renderLinks();
+      renderQuick();
+      updateBadge();
+      recomputeAll(false);
     }
 
     function renderPages() {
-      const grid = document.getElementById('pagesGrid');
-      grid.innerHTML = pages.map(p => `
-        <div class="page-card ${p.id === selectedPageId ? 'active' : ''}" onclick="selectPage('${escapeHtml(p.id)}')">
-          <button type="button" class="page-card-del" title="Remover página" onclick="event.stopPropagation(); removePage('${escapeHtml(p.id)}')">×</button>
-          <div class="page-card-title">${escapeHtml(p.label)}</div>
-          <div class="page-card-url">${escapeHtml(p.url)}</div>
+      const g = document.getElementById('pagesGrid');
+      g.innerHTML = pages.map(p => `
+        <div class="page-card ${p.id === activePageId ? 'active' : ''}" onclick="selectPage('${esc(p.id)}')">
+          <button type="button" class="x-del" title="Remover" onclick="event.stopPropagation(); deletePage('${esc(p.id)}')">×</button>
+          <div class="page-card-title">${esc(p.label)}</div>
+          <div class="page-card-url">${esc(p.url)}</div>
         </div>
       `).join('');
     }
 
     function selectPage(id) {
-      selectedPageId = id;
+      const p = pages.find(x => x.id === id);
+      if (!p) return;
+      activePageId = id;
+      document.getElementById('baseUrlInput').value = p.url;
+      slugEditedManually = false;
       renderPages();
-      applySelectedPageToForm(true);
+      recomputeAll(true);
     }
 
-    function removePage(id) {
-      if (pages.length <= 1) return showToast('Mantenha pelo menos 1 página base.');
+    function deletePage(id) {
+      if (pages.length <= 1) return toast('Mantenha pelo menos 1 link salvo.');
       pages = pages.filter(p => p.id !== id);
-      localStorage.setItem(STORAGE.pages, JSON.stringify(pages));
-      if (selectedPageId === id) selectedPageId = pages[0].id;
+      localStorage.setItem(KEY.pages, JSON.stringify(pages));
+      if (activePageId === id) {
+        activePageId = pages[0].id;
+        document.getElementById('baseUrlInput').value = pages[0].url;
+      }
       renderPages();
-      applySelectedPageToForm(false);
+      recomputeAll(false);
     }
 
-    function resetDefaultPages() {
+    function resetPages() {
       pages = [...DEFAULTS.pages];
-      localStorage.setItem(STORAGE.pages, JSON.stringify(pages));
-      selectedPageId = pages[0].id;
+      localStorage.setItem(KEY.pages, JSON.stringify(pages));
+      activePageId = pages[0].id;
+      document.getElementById('baseUrlInput').value = pages[0].url;
       renderPages();
-      applySelectedPageToForm(false);
-      showToast('Páginas padrão restauradas!');
+      recomputeAll(true);
+      toast('Links padrão restaurados!');
     }
 
-    function renderChannels() {
-      const wrap = document.getElementById('channelsWrap');
-      wrap.innerHTML = channels.map(ch => `
-        <div class="chip ${ch.slug === selectedChannelSlug ? 'active' : ''}" onclick="selectChannel('${escapeHtml(ch.slug)}')">
-          <span>${escapeHtml(ch.name)}</span>
-          <small>/${escapeHtml(ch.slug)}</small>
-          <button type="button" class="chip-del" title="Apagar rede" onclick="event.stopPropagation(); removeChannel('${escapeHtml(ch.slug)}')">×</button>
+    function onBaseUrlManual() {
+      const val = document.getElementById('baseUrlInput').value.trim();
+      const matched = pages.find(p => p.url === val);
+      activePageId = matched ? matched.id : '';
+      renderPages();
+      recomputeAll(false);
+    }
+
+    function renderChips() {
+      const cur = cleanParamVal(document.getElementById('srcInput').value).toLowerCase();
+      document.getElementById('chipsWrap').innerHTML = channels.map(ch => `
+        <div class="chip ${ch.src.toLowerCase() === cur ? 'active' : ''}" onclick="pickSrc('${esc(ch.src)}')">
+          <span>${esc(ch.label)} (${esc(ch.src)})</span>
+          <button type="button" class="chip-x" title="Apagar sigla" onclick="event.stopPropagation(); deleteChannel('${esc(ch.src)}')">×</button>
         </div>
       `).join('');
     }
 
-    function selectChannel(slug) {
-      selectedChannelSlug = slug;
-      renderChannels();
-      applySelectedPageToForm(true);
+    function pickSrc(src) {
+      document.getElementById('srcInput').value = src;
+      if (!editingSlug) slugEditedManually = false;
+      renderChips();
+      recomputeAll(true);
     }
 
-    function removeChannel(slug) {
-      channels = channels.filter(c => c.slug !== slug);
-      localStorage.setItem(STORAGE.channels, JSON.stringify(channels));
-      if (selectedChannelSlug === slug) selectedChannelSlug = '';
-      renderChannels();
+    function onSrcChange() {
+      renderChips();
+      recomputeAll(!editingSlug && !slugEditedManually);
     }
 
-    function resetDefaultChannels() {
-      channels = [...DEFAULTS.channels];
-      localStorage.setItem(STORAGE.channels, JSON.stringify(channels));
-      renderChannels();
-      showToast('Redes sociais restauradas!');
+    function onSlugManual() {
+      slugEditedManually = true;
+      recomputeAll(false);
     }
 
-    function buildTrackedUrl(baseUrl, channelSlug, mode) {
+    function deleteChannel(src) {
+      channels = channels.filter(c => c.src !== src);
+      localStorage.setItem(KEY.channels, JSON.stringify(channels));
+      renderChips();
+    }
+
+    function buildTrackedUrl() {
+      const rawBase = document.getElementById('baseUrlInput').value.trim();
+      const srcVal = cleanParamVal(document.getElementById('srcInput').value);
+      const campVal = cleanParamVal(document.getElementById('campaignInput').value);
+      const mode = document.getElementById('trackMode').value;
+      localStorage.setItem(KEY.mode, mode);
+
+      if (!rawBase) return '';
       try {
-        const u = new URL(baseUrl);
-        if (channelSlug) {
-          if (mode === 'both') {
-            u.searchParams.set('utm_source', channelSlug);
-            u.searchParams.set('src', channelSlug);
-          } else if (mode === 'utm') {
-            u.searchParams.set('utm_source', channelSlug);
-            u.searchParams.delete('src');
+        const u = new URL(rawBase);
+        if (srcVal) {
+          if (mode === 'src') {
+            u.searchParams.set('src', srcVal);
+          } else if (mode === 'src_sck_utm') {
+            u.searchParams.set('src', srcVal);
+            u.searchParams.set('sck', srcVal);
+            u.searchParams.set('utm_source', srcVal);
           } else {
-            u.searchParams.set('src', channelSlug);
-            u.searchParams.delete('utm_source');
+            u.searchParams.set('src', srcVal);
+            u.searchParams.set('utm_source', srcVal);
           }
         }
+        if (campVal) u.searchParams.set('utm_campaign', campVal);
         return u.toString();
       } catch {
-        return baseUrl;
+        return rawBase;
       }
     }
 
-    function applySelectedPageToForm(updateSlugIfNotEditing) {
-      const page = pages.find(p => p.id === selectedPageId) || pages[0];
-      if (!page) return;
-      const mode = document.getElementById('trackMode').value;
-      localStorage.setItem(STORAGE.trackMode, mode);
+    function recomputeAll(autoFillSlug) {
+      const base = baseDomain();
+      const srcVal = cleanSlug(document.getElementById('srcInput').value);
+      const page = pages.find(p => p.id === activePageId);
 
-      const tracked = buildTrackedUrl(page.url, selectedChannelSlug, mode);
-      document.getElementById('destUrl').value = tracked;
-
-      if (updateSlugIfNotEditing && !editingSlug && selectedChannelSlug) {
-        const autoSlug = page.type === 'checkout'
-          ? `checkout-${selectedChannelSlug}`
-          : (page.prefix && page.prefix !== 'pv' ? `${page.prefix}-${selectedChannelSlug}` : selectedChannelSlug);
-        document.getElementById('slugInput').value = sanitizeSlug(autoSlug);
+      if (autoFillSlug && !editingSlug && srcVal) {
+        const auto = page && page.prefix ? `${page.prefix}-${srcVal}` : srcVal;
+        document.getElementById('slugInput').value = cleanSlug(auto);
       }
 
-      updatePreview();
-    }
+      const slug = cleanSlug(document.getElementById('slugInput').value);
+      const tracked = buildTrackedUrl();
 
-    function applyTrackingUpdate() {
-      const mode = document.getElementById('trackMode').value;
-      localStorage.setItem(STORAGE.trackMode, mode);
-      const currentDest = document.getElementById('destUrl').value.trim();
-      if (currentDest && selectedChannelSlug) {
-        document.getElementById('destUrl').value = buildTrackedUrl(currentDest, selectedChannelSlug, mode);
-      } else {
-        applySelectedPageToForm(false);
-      }
-      updatePreview();
-    }
-
-    function onSlugManualEdit() {
-      const inp = document.getElementById('slugInput');
-      const cleaned = sanitizeSlug(inp.value);
-      if (inp.value !== cleaned && inp.value.endsWith(' ')) inp.value = cleaned;
-      updatePreview();
-    }
-
-    function updatePreview() {
-      const base = getBaseDomain();
-      const slug = sanitizeSlug(document.getElementById('slugInput').value);
       document.getElementById('slugPrefix').textContent = base.replace(/^https?:\/\//, '') + '/';
-      document.getElementById('finalShortUrl').textContent = slug ? `${base}/${slug}` : `${base}/`;
+      document.getElementById('outShortUrl').textContent = slug ? `${base}/${slug}` : `${base}/`;
+      document.getElementById('outDestUrl').textContent = tracked || 'Informe uma URL válida no Passo 1';
     }
 
-    function buildRedirectHtml(destinationUrl) {
-      const safeUrl = destinationUrl.replace(/"/g, '&quot;');
-      const jsUrl = JSON.stringify(destinationUrl);
-      return [
-        '<!DOCTYPE html>',
-        '<html lang="pt-BR">',
-        '<head>',
-        '  <meta charset="UTF-8">',
-        '  <meta name="viewport" content="width=device-width, initial-scale=1.0">',
-        '  <title>Redirecionando...</title>',
-        `  <link rel="canonical" href="${safeUrl}">`,
-        `  <meta http-equiv="refresh" content="0; url=${safeUrl}">`,
-        '  <script>',
-        `    window.location.replace(${jsUrl});`,
-        '  <\/script>',
-        '</head>',
-        '<body style="background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;">',
-        '  <p>Redirecionando para o site oficial...</p>',
-        '</body>',
-        '</html>'
-      ].join('\n');
+    function makeRedirectHtml(dest) {
+      const safe = dest.replace(/"/g, '&quot;');
+      const js = JSON.stringify(dest);
+      return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecionando...</title>
+  <link rel="canonical" href="${safe}">
+  <meta http-equiv="refresh" content="0; url=${safe}">
+  <script>
+    window.location.replace(${js});
+  <\/script>
+</head>
+<body style="background:#0f172a;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;">
+  <p>Redirecionando para o site oficial...</p>
+</body>
+</html>`;
     }
 
-    async function githubRequest(path, options = {}) {
-      const { owner, repo, token } = getAuthConfig();
-      if (!owner || !repo || !token) {
-        throw new Error('Preencha Usuário, Repositório e Token de Acesso na seção 1.');
-      }
-
+    async function ghFetch(path, opts = {}) {
+      const { owner, repo, token } = authCfg();
+      if (!owner || !repo || !token) throw new Error('Preencha Usuário, Repositório e Token na Conexão com o GitHub.');
       const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${path}`;
       const headers = {
         'Authorization': `Bearer ${token}`,
         'Accept': 'application/vnd.github+json',
         'X-GitHub-Api-Version': '2022-11-28'
       };
-      if (options.body) headers['Content-Type'] = 'application/json';
-
-      const resp = await fetch(url, { ...options, headers });
+      if (opts.body) headers['Content-Type'] = 'application/json';
+      const resp = await fetch(url, { ...opts, headers });
       const data = await resp.json().catch(() => ({}));
       return { ok: resp.ok, status: resp.status, data };
     }
 
-    async function getExistingFileSha(filePath) {
-      const res = await githubRequest(`contents/${filePath}`, { method: 'GET' });
-      if (res.ok && res.data && res.data.sha) return res.data.sha;
-      return null;
+    async function getSha(path) {
+      const res = await ghFetch(`contents/${path}`, { method: 'GET' });
+      return res.ok && res.data && res.data.sha ? res.data.sha : null;
     }
 
     async function publishLink() {
       hideStatus();
-      const slug = sanitizeSlug(document.getElementById('slugInput').value);
-      const destUrl = document.getElementById('destUrl').value.trim();
+      const slug = cleanSlug(document.getElementById('slugInput').value);
+      const destUrl = buildTrackedUrl();
+      const srcVal = cleanParamVal(document.getElementById('srcInput').value);
 
-      if (!slug || RESERVED_SLUGS.has(slug)) {
-        showStatus('error', '❌ Informe um <strong>slug válido</strong> (ex: <code>tiktok</code>, <code>pint</code>, <code>checkout-ig</code>). Palavras reservadas como <code>admin</code> ou <code>index</code> são bloqueadas para proteger sua página de vendas.');
+      if (!slug || RESERVED.has(slug)) {
+        showStatus('error', 'Informe um slug válido no Passo 3 (ex: <code>ig</code>, <code>tiktok</code>, <code>checkout-ig</code>).');
         return;
       }
 
       try { new URL(destUrl); } catch {
-        showStatus('error', '❌ A <strong>URL de destino</strong> precisa começar com <code>https://</code>.');
+        showStatus('error', 'A URL base no Passo 1 precisa começar com <code>https://</code>.');
         return;
       }
 
       const btn = document.getElementById('btnPublish');
       btn.disabled = true;
-      btn.textContent = '⏳ Publicando no GitHub...';
+      btn.textContent = 'Publicando no GitHub...';
 
       try {
         const filePath = `${slug}/index.html`;
-        const sha = await getExistingFileSha(filePath);
-        const htmlContent = buildRedirectHtml(destUrl);
-
+        const sha = await getSha(filePath);
         const payload = {
-          message: sha ? `Atualiza redirecionamento /${slug}` : `Cria redirecionamento /${slug}`,
-          content: encodeBase64(htmlContent)
+          message: sha ? `Atualiza /${slug}` : `Cria /${slug}`,
+          content: encB64(makeRedirectHtml(destUrl))
         };
         if (sha) payload.sha = sha;
 
-        const res = await githubRequest(`contents/${filePath}`, {
-          method: 'PUT',
-          body: JSON.stringify(payload)
-        });
+        const res = await ghFetch(`contents/${filePath}`, { method: 'PUT', body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error(res.data?.message || `Erro HTTP ${res.status}`);
 
-        if (!res.ok) throw new Error(res.data?.message || `Erro HTTP ${res.status} ao publicar.`);
+        const shortUrl = `${baseDomain()}/${slug}`;
+        const type = destUrl.includes('cakto.com.br') ? 'checkout' : (destUrl.includes('armariodereceitas.github.io') ? 'pv' : 'link');
 
-        const shortUrl = `${getBaseDomain()}/${slug}`;
-        const linkType = destUrl.includes('cakto.com.br') ? 'checkout'
-          : (destUrl.includes('armariodereceitas.github.io') ? 'pv' : 'custom');
+        upsertLink({ slug, destUrl, src: srcVal, type, updatedAt: Date.now() });
 
-        upsertLocalLink({ slug, destUrl, type: linkType, updatedAt: Date.now() });
-
-        showStatus('success', `
-          <strong>✅ Link ${sha ? 'atualizado' : 'criado'} com sucesso!</strong><br>
-          Aguarde 30 a 60 segundos para propagação no GitHub Pages:<br>
-          <div style="margin-top:8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <a href="${escapeHtml(shortUrl)}" target="_blank" style="color:#6ee7b7; font-weight:700;">${escapeHtml(shortUrl)}</a>
-            <button type="button" class="btn btn-emerald btn-sm" onclick="copyText('${escapeHtml(shortUrl)}')">📋 Copiar Link</button>
-          </div>
-        `);
-
+        showStatus('success', `Link ${sha ? 'atualizado' : 'criado'} com sucesso. Aguarde 30 a 60 segundos para propagar no GitHub Pages:<br><a href="${esc(shortUrl)}" target="_blank" style="color:#6ee7b7;font-weight:700;">${esc(shortUrl)}</a>`);
         cancelEdit(true);
       } catch (err) {
-        showStatus('error', `❌ <strong>Erro ao publicar:</strong> ${escapeHtml(err.message)}`);
+        showStatus('error', `Erro ao publicar: ${esc(err.message)}`);
       } finally {
         btn.disabled = false;
-        updatePublishButtonLabel();
+        updatePubBtn();
       }
     }
 
-    function upsertLocalLink(item) {
-      const idx = savedLinks.findIndex(l => l.slug === item.slug);
-      if (idx >= 0) savedLinks[idx] = { ...savedLinks[idx], ...item };
+    function upsertLink(item) {
+      const i = savedLinks.findIndex(x => x.slug === item.slug);
+      if (i >= 0) savedLinks[i] = { ...savedLinks[i], ...item };
       else savedLinks.unshift(item);
-      localStorage.setItem(STORAGE.links, JSON.stringify(savedLinks));
+      localStorage.setItem(KEY.links, JSON.stringify(savedLinks));
       renderLinks();
     }
 
     async function syncFromGitHub() {
       const btn = document.getElementById('btnSync');
       btn.disabled = true;
-      btn.textContent = '⏳ Sincronizando...';
-
+      btn.textContent = 'Sincronizando...';
       try {
-        const res = await githubRequest('contents', { method: 'GET' });
-        if (!res.ok || !Array.isArray(res.data)) {
-          throw new Error(res.data?.message || 'Não foi possível ler o repositório.');
-        }
-
-        const dirs = res.data.filter(item => item.type === 'dir' && !RESERVED_SLUGS.has(item.name.toLowerCase()));
-        let foundCount = 0;
-
-        for (const dir of dirs) {
-          const f = await githubRequest(`contents/${dir.name}/index.html`, { method: 'GET' });
+        const res = await ghFetch('contents', { method: 'GET' });
+        if (!res.ok || !Array.isArray(res.data)) throw new Error(res.data?.message || 'Erro ao ler repositório.');
+        const dirs = res.data.filter(x => x.type === 'dir' && !RESERVED.has(x.name.toLowerCase()));
+        let count = 0;
+        for (const d of dirs) {
+          const f = await ghFetch(`contents/${d.name}/index.html`, { method: 'GET' });
           if (f.ok && f.data && f.data.content) {
-            const decoded = decodeBase64(f.data.content);
-            const match = decoded.match(/window\.location\.replace\((["'])(.*?)\1\)/)
-              || decoded.match(/url=([^"'>]+)/i);
-            if (match) {
-              const destUrl = match[2] || match[1];
-              const type = destUrl.includes('cakto.com.br') ? 'checkout'
-                : (destUrl.includes('armariodereceitas.github.io') ? 'pv' : 'custom');
-              upsertLocalLink({ slug: dir.name, destUrl, type, updatedAt: Date.now() });
-              foundCount++;
+            const html = decB64(f.data.content);
+            const m = html.match(/window\.location\.replace\((["'])(.*?)\1\)/) || html.match(/url=([^"'>]+)/i);
+            if (m) {
+              const destUrl = m[2] || m[1];
+              let src = '';
+              try { src = new URL(destUrl).searchParams.get('src') || new URL(destUrl).searchParams.get('utm_source') || ''; } catch {}
+              const type = destUrl.includes('cakto.com.br') ? 'checkout' : (destUrl.includes('armariodereceitas.github.io') ? 'pv' : 'link');
+              upsertLink({ slug: d.name, destUrl, src, type, updatedAt: Date.now() });
+              count++;
             }
           }
         }
-
-        showToast(`Sincronizado! ${foundCount} link(s) encontrado(s) no GitHub.`);
+        toast(`${count} link(s) sincronizado(s)!`);
       } catch (err) {
-        showStatus('error', `❌ <strong>Erro na sincronização:</strong> ${escapeHtml(err.message)}`);
+        showStatus('error', `Erro na sincronização: ${esc(err.message)}`);
       } finally {
         btn.disabled = false;
-        btn.textContent = '🔄 Sincronizar';
+        btn.textContent = 'Sincronizar';
       }
     }
 
     function startEdit(slug) {
-      const item = savedLinks.find(l => l.slug === slug);
+      const item = savedLinks.find(x => x.slug === slug);
       if (!item) return;
       editingSlug = slug;
+      slugEditedManually = true;
       document.getElementById('slugInput').value = item.slug;
       document.getElementById('slugInput').readOnly = true;
-      document.getElementById('destUrl').value = item.destUrl;
-      document.getElementById('formTitle').textContent = `✏️ Editando Link /${slug}`;
+      try {
+        const u = new URL(item.destUrl);
+        document.getElementById('srcInput').value = u.searchParams.get('src') || u.searchParams.get('utm_source') || item.src || '';
+        document.getElementById('campaignInput').value = u.searchParams.get('utm_campaign') || '';
+        ['src', 'sck', 'utm_source', 'utm_campaign'].forEach(k => u.searchParams.delete(k));
+        document.getElementById('baseUrlInput').value = u.toString().replace(/\/$/, u.pathname === '/' ? '' : '/');
+      } catch {
+        document.getElementById('baseUrlInput').value = item.destUrl;
+      }
+      document.getElementById('formTitle').textContent = `Editando /${slug}`;
       document.getElementById('btnCancelEdit').classList.remove('hidden');
-      updatePublishButtonLabel();
-      updatePreview();
+      renderChips();
+      updatePubBtn();
+      recomputeAll(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function cancelEdit(keepInputs = false) {
+    function cancelEdit(keep = false) {
       editingSlug = null;
+      slugEditedManually = false;
       document.getElementById('slugInput').readOnly = false;
-      document.getElementById('formTitle').textContent = '⚡ 2. Criar ou Atualizar Link Curto';
+      document.getElementById('formTitle').textContent = 'Criar Link Curto com SRC';
       document.getElementById('btnCancelEdit').classList.add('hidden');
-      if (!keepInputs) {
+      if (!keep) {
         document.getElementById('slugInput').value = '';
-        applySelectedPageToForm(false);
+        document.getElementById('srcInput').value = '';
+        document.getElementById('campaignInput').value = '';
       }
-      updatePublishButtonLabel();
-      updatePreview();
+      renderChips();
+      updatePubBtn();
+      recomputeAll(false);
     }
 
-    function updatePublishButtonLabel() {
+    function updatePubBtn() {
       const btn = document.getElementById('btnPublish');
       if (editingSlug) {
-        btn.classList.add('btn-edit-mode');
-        btn.textContent = `💾 Salvar Atualização de /${editingSlug}`;
+        btn.classList.add('btn-edit');
+        btn.textContent = `Salvar Atualização de /${editingSlug}`;
       } else {
-        btn.classList.remove('btn-edit-mode');
-        btn.textContent = '🚀 Criar e Publicar Link no GitHub';
+        btn.classList.remove('btn-edit');
+        btn.textContent = 'Publicar Link Curto no GitHub';
       }
     }
 
-    function confirmDeleteLink(slug) {
+    function confirmDelete(slug) {
       openModal(
-        '🗑️ Apagar Link e Pasta do GitHub',
-        `<p style="font-size:0.9rem;color:#cbd5e1;">Tem certeza que deseja apagar permanentemente o link <code>/${escapeHtml(slug)}</code>?<br><br>O arquivo <code>/${escapeHtml(slug)}/index.html</code> será deletado no GitHub e a pasta sumirá automaticamente.</p>`,
-        `
-          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">Cancelar</button>
-          <button type="button" class="btn btn-sm" style="background:#ef4444;color:#fff;" onclick="executeDeleteLink('${escapeHtml(slug)}')">Sim, Apagar Agora</button>
-        `
+        'Apagar Link e Pasta',
+        `<p style="font-size:0.9rem;color:#cbd5e1;">Deseja apagar <code>/${esc(slug)}</code> do repositório GitHub? A pasta será removida automaticamente.</p>`,
+        `<button type="button" class="btn btn-sec btn-sm" onclick="closeModal()">Cancelar</button>
+         <button type="button" class="btn btn-danger btn-sm" onclick="execDelete('${esc(slug)}')">Apagar Agora</button>`
       );
     }
 
-    async function executeDeleteLink(slug) {
+    async function execDelete(slug) {
       closeModal();
-      showStatus('info', `⏳ Apagando <code>/${escapeHtml(slug)}</code> no GitHub...`);
-
+      showStatus('info', `Apagando <code>/${esc(slug)}</code> no GitHub...`);
       try {
-        const filePath = `${slug}/index.html`;
-        const sha = await getExistingFileSha(filePath);
-
+        const path = `${slug}/index.html`;
+        const sha = await getSha(path);
         if (sha) {
-          const res = await githubRequest(`contents/${filePath}`, {
-            method: 'DELETE',
-            body: JSON.stringify({ message: `Remove redirecionamento /${slug}`, sha })
-          });
-          if (!res.ok) throw new Error(res.data?.message || `Erro HTTP ${res.status} ao deletar.`);
+          const res = await ghFetch(`contents/${path}`, { method: 'DELETE', body: JSON.stringify({ message: `Remove /${slug}`, sha }) });
+          if (!res.ok) throw new Error(res.data?.message || `Erro HTTP ${res.status}`);
         }
-
-        savedLinks = savedLinks.filter(l => l.slug !== slug);
-        localStorage.setItem(STORAGE.links, JSON.stringify(savedLinks));
+        savedLinks = savedLinks.filter(x => x.slug !== slug);
+        localStorage.setItem(KEY.links, JSON.stringify(savedLinks));
         renderLinks();
-        showStatus('success', `✅ Link <code>/${escapeHtml(slug)}</code> apagado da lista e do repositório com sucesso!`);
+        showStatus('success', `Link <code>/${esc(slug)}</code> apagado com sucesso.`);
       } catch (err) {
-        showStatus('error', `❌ <strong>Erro ao apagar:</strong> ${escapeHtml(err.message)}`);
+        showStatus('error', `Erro ao apagar: ${esc(err.message)}`);
       }
     }
 
     async function deployAdminPanel() {
-      const btn = document.getElementById('btnDeployAdmin');
+      const btn = document.getElementById('btnDeploy');
       btn.disabled = true;
-      btn.textContent = '⏳ Enviando admin.html...';
+      btn.textContent = 'Enviando...';
       hideStatus();
-
       try {
         const clone = document.documentElement.cloneNode(true);
-        const tokenEl = clone.querySelector('#ghToken');
-        if (tokenEl) { tokenEl.value = ''; tokenEl.removeAttribute('value'); }
-        ['#statusBox', '#linksList', '#pagesGrid', '#channelsWrap', '#quickList'].forEach(sel => {
+        const tk = clone.querySelector('#ghToken');
+        if (tk) { tk.value = ''; tk.removeAttribute('value'); }
+        ['#pagesGrid', '#chipsWrap', '#linksList', '#quickList', '#statusBox'].forEach(sel => {
           const el = clone.querySelector(sel);
           if (el) el.innerHTML = '';
         });
-        const statusEl = clone.querySelector('#statusBox');
-        if (statusEl) statusEl.className = 'alert';
-        const modalEl = clone.querySelector('#modalOverlay');
-        if (modalEl) modalEl.className = 'modal-overlay';
+        const sb = clone.querySelector('#statusBox');
+        if (sb) sb.className = 'alert';
+        const mb = clone.querySelector('#modalBg');
+        if (mb) mb.className = 'modal-bg';
 
-        const cleanHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
-        const sha = await getExistingFileSha('admin.html');
-        const payload = {
-          message: sha ? 'Atualiza painel admin.html (Cakto)' : 'Publica painel admin.html (Cakto)',
-          content: encodeBase64(cleanHtml)
-        };
+        const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const sha = await getSha('admin.html');
+        const payload = { message: 'Atualiza admin.html (encurtador v2)', content: encB64(html) };
         if (sha) payload.sha = sha;
-
-        const res = await githubRequest('contents/admin.html', {
-          method: 'PUT',
-          body: JSON.stringify(payload)
-        });
-
+        const res = await ghFetch('contents/admin.html', { method: 'PUT', body: JSON.stringify(payload) });
         if (!res.ok) throw new Error(res.data?.message || `Erro HTTP ${res.status}`);
-
-        const adminUrl = `${getBaseDomain()}/admin.html`;
-        showStatus('success', `✅ <strong>Painel atualizado no GitHub com segurança (sem token)!</strong><br>Acesse em até 60s: <a href="${escapeHtml(adminUrl)}" target="_blank" style="color:#6ee7b7;">${escapeHtml(adminUrl)}</a>`);
+        const url = `${baseDomain()}/admin.html`;
+        showStatus('success', `Painel atualizado sem token. Acesse em até 60s: <a href="${esc(url)}" target="_blank" style="color:#6ee7b7;">${esc(url)}</a>`);
       } catch (err) {
-        showStatus('error', `❌ <strong>Erro no Auto-Deploy:</strong> ${escapeHtml(err.message)}`);
+        showStatus('error', `Erro no deploy: ${esc(err.message)}`);
       } finally {
         btn.disabled = false;
-        btn.textContent = '☁️ Enviar/Atualizar Painel no GitHub';
+        btn.textContent = 'Atualizar /admin.html no GitHub';
       }
     }
 
     function renderLinks() {
-      const container = document.getElementById('linksList');
+      const el = document.getElementById('linksList');
       if (!savedLinks.length) {
-        container.innerHTML = `<div class="empty-state">Nenhum link criado ainda.<br>Escolha uma página, selecione uma rede social e clique em Publicar!</div>`;
+        el.innerHTML = `<div class="hint" style="text-align:center;padding:20px;border:1px dashed #334155;border-radius:10px;">Nenhum link criado ainda.</div>`;
         return;
       }
-
-      const base = getBaseDomain();
-      container.innerHTML = savedLinks.map(item => {
-        const fullShort = `${base}/${item.slug}`;
-        const tagLabel = item.type === 'checkout' ? 'Checkout Cakto' : (item.type === 'pv' ? 'Pág. Vendas' : 'Link');
-        const tagClass = item.type === 'checkout' ? 'checkout' : (item.type === 'pv' ? 'pv' : '');
+      const base = baseDomain();
+      el.innerHTML = savedLinks.map(item => {
+        const shortUrl = `${base}/${item.slug}`;
+        const tag = item.type === 'checkout' ? '<span class="tag ck">Checkout</span>' : (item.type === 'pv' ? '<span class="tag">Pág. Vendas</span>' : '');
+        const srcTag = item.src ? `<span class="tag src">src=${esc(item.src)}</span>` : '';
         return `
           <div class="link-item">
             <div class="link-meta">
-              <div class="link-top">
-                <span class="slug-badge">/${escapeHtml(item.slug)}</span>
-                <span class="tag ${tagClass}">${tagLabel}</span>
+              <div class="slug-line">
+                <span class="slug-name">/${esc(item.slug)}</span>
+                ${tag} ${srcTag}
               </div>
-              <a class="short-href" href="${escapeHtml(fullShort)}" target="_blank">${escapeHtml(fullShort)}</a>
-              <div class="dest-text" title="${escapeHtml(item.destUrl)}">↳ ${escapeHtml(item.destUrl)}</div>
+              <a class="short-href" href="${esc(shortUrl)}" target="_blank">${esc(shortUrl)}</a>
+              <div class="dest-small" title="${esc(item.destUrl)}">${esc(item.destUrl)}</div>
             </div>
-            <div class="item-actions">
-              <button type="button" class="btn-icon" title="Copiar link curto" onclick="copyText('${escapeHtml(fullShort)}')">📋</button>
-              <a class="btn-icon" title="Testar em nova aba" href="${escapeHtml(fullShort)}" target="_blank" style="text-decoration:none;">↗️</a>
-              <button type="button" class="btn-icon edit" title="Editar destino (Update)" onclick="startEdit('${escapeHtml(item.slug)}')">✏️</button>
-              <button type="button" class="btn-icon del" title="Apagar do GitHub" onclick="confirmDeleteLink('${escapeHtml(item.slug)}')">🗑️</button>
+            <div class="actions">
+              <button type="button" class="btn btn-sec btn-sm" onclick="copyText('${esc(shortUrl)}')">Copiar</button>
+              <button type="button" class="btn btn-sec btn-sm" onclick="startEdit('${esc(item.slug)}')">Editar</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="confirmDelete('${esc(item.slug)}')">Apagar</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function renderQuickItems() {
-      const list = document.getElementById('quickList');
-      list.innerHTML = quickItems.map(q => `
-        <div class="quick-item">
-          <div class="quick-info">
-            <div class="quick-title">${escapeHtml(q.title)}</div>
-            <div class="quick-val" title="${escapeHtml(q.value)}">${escapeHtml(q.value)}</div>
+    function renderQuick() {
+      document.getElementById('quickList').innerHTML = quickItems.map(q => `
+        <div class="link-item">
+          <div class="link-meta">
+            <div style="font-size:0.82rem;font-weight:600;">${esc(q.title)}</div>
+            <div class="dest-small">${esc(q.value)}</div>
           </div>
-          <div class="item-actions">
-            <button type="button" class="btn-icon" title="Copiar" onclick="copyText('${escapeHtml(q.value)}')">📋</button>
-            <button type="button" class="btn-icon del" title="Remover" onclick="removeQuickItem('${escapeHtml(q.id)}')">×</button>
+          <div class="actions">
+            <button type="button" class="btn btn-sec btn-sm" onclick="copyText('${esc(q.value)}')">Copiar</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="removeQuick('${esc(q.id)}')">×</button>
           </div>
         </div>
       `).join('');
     }
 
-    function removeQuickItem(id) {
+    function removeQuick(id) {
       quickItems = quickItems.filter(q => q.id !== id);
-      localStorage.setItem(STORAGE.quick, JSON.stringify(quickItems));
-      renderQuickItems();
+      localStorage.setItem(KEY.quick, JSON.stringify(quickItems));
+      renderQuick();
     }
 
-    function openModal(title, bodyHtml, footerHtml) {
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalBody').innerHTML = bodyHtml;
-      document.getElementById('modalFooter').innerHTML = footerHtml;
-      document.getElementById('modalOverlay').classList.add('show');
+    function openModal(t, b, f) {
+      document.getElementById('modalTitle').textContent = t;
+      document.getElementById('modalBody').innerHTML = b;
+      document.getElementById('modalFt').innerHTML = f;
+      document.getElementById('modalBg').classList.add('show');
     }
-
-    function closeModal() { document.getElementById('modalOverlay').classList.remove('show'); }
-
-    function openAddChannelModal() {
-      openModal(
-        '➕ Nova Rede Social / Canal',
-        `
-          <div class="field">
-            <label>Nome de Exibição (ex: Threads, Bio IG, Shorts)</label>
-            <input type="text" id="newChName" placeholder="Ex: Threads">
-          </div>
-          <div class="field">
-            <label>Sigla / Slug (usado no link e no rastreamento)</label>
-            <input type="text" id="newChSlug" placeholder="Ex: threads ou th">
-          </div>
-        `,
-        `
-          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">Cancelar</button>
-          <button type="button" class="btn btn-emerald btn-sm" onclick="saveNewChannel()">Adicionar Rede</button>
-        `
-      );
-    }
-
-    function saveNewChannel() {
-      const name = document.getElementById('newChName').value.trim();
-      const slug = sanitizeSlug(document.getElementById('newChSlug').value || name);
-      if (!name || !slug) return showToast('Preencha nome e sigla.');
-      if (!channels.some(c => c.slug === slug)) {
-        channels.push({ name, slug });
-        localStorage.setItem(STORAGE.channels, JSON.stringify(channels));
-      }
-      renderChannels();
-      closeModal();
-      showToast('Rede adicionada!');
-    }
+    function closeModal() { document.getElementById('modalBg').classList.remove('show'); }
 
     function openAddPageModal() {
       openModal(
-        '➕ Nova Página do Funil',
-        `
-          <div class="field">
-            <label>Nome da Página (ex: Promoção, Upsell, WhatsApp)</label>
-            <input type="text" id="newPgLabel" placeholder="Ex: 🔥 Oferta Especial">
-          </div>
-          <div class="field">
-            <label>Prefixo para Slug (opcional, ex: oferta)</label>
-            <input type="text" id="newPgPrefix" placeholder="Ex: oferta">
-          </div>
-          <div class="field">
-            <label>URL Completa</label>
-            <input type="url" id="newPgUrl" placeholder="https://pay.cakto.com.br/...">
-          </div>
-        `,
-        `
-          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">Cancelar</button>
-          <button type="button" class="btn btn-emerald btn-sm" onclick="saveNewPage()">Salvar Página</button>
-        `
+        'Salvar Novo Link Base',
+        `<label class="small">Nome do botão</label><input type="text" id="npName" placeholder="Ex: Checkout Hotmart" style="margin-bottom:10px;">
+         <label class="small">Prefixo do slug (opcional)</label><input type="text" id="npPref" placeholder="Ex: oferta" style="margin-bottom:10px;">
+         <label class="small">URL completa</label><input type="url" id="npUrl" placeholder="https://...">`,
+        `<button type="button" class="btn btn-sec btn-sm" onclick="closeModal()">Cancelar</button>
+         <button type="button" class="btn btn-green btn-sm" onclick="savePage()">Salvar</button>`
       );
     }
 
-    function saveNewPage() {
-      const label = document.getElementById('newPgLabel').value.trim();
-      const prefix = sanitizeSlug(document.getElementById('newPgPrefix').value);
-      const url = document.getElementById('newPgUrl').value.trim();
-      if (!label || !url) return showToast('Preencha nome e URL.');
-      const id = 'pg_' + Date.now();
-      const type = url.includes('cakto.com.br') ? 'checkout' : 'pv';
-      pages.push({ id, label, prefix, type, url });
-      localStorage.setItem(STORAGE.pages, JSON.stringify(pages));
-      selectedPageId = id;
+    function savePage() {
+      const label = document.getElementById('npName').value.trim();
+      const prefix = cleanSlug(document.getElementById('npPref').value);
+      const url = document.getElementById('npUrl').value.trim();
+      if (!label || !url) return toast('Preencha nome e URL.');
+      const id = 'p_' + Date.now();
+      pages.push({ id, label, prefix, type: url.includes('pay.') ? 'checkout' : 'pv', url });
+      localStorage.setItem(KEY.pages, JSON.stringify(pages));
+      activePageId = id;
+      document.getElementById('baseUrlInput').value = url;
       renderPages();
-      applySelectedPageToForm(false);
+      recomputeAll(true);
       closeModal();
-      showToast('Página adicionada!');
+      toast('Link salvo!');
+    }
+
+    function openAddChannelModal() {
+      openModal(
+        'Nova Sigla SRC',
+        `<label class="small">Nome da origem</label><input type="text" id="ncLabel" placeholder="Ex: Stories IG" style="margin-bottom:10px;">
+         <label class="small">Valor do parâmetro SRC</label><input type="text" id="ncSrc" placeholder="Ex: stories-ig">`,
+        `<button type="button" class="btn btn-sec btn-sm" onclick="closeModal()">Cancelar</button>
+         <button type="button" class="btn btn-green btn-sm" onclick="saveChannel()">Adicionar</button>`
+      );
+    }
+
+    function saveChannel() {
+      const label = document.getElementById('ncLabel').value.trim();
+      const src = cleanParamVal(document.getElementById('ncSrc').value || label);
+      if (!label || !src) return toast('Preencha os campos.');
+      if (!channels.some(c => c.src === src)) {
+        channels.push({ label, src });
+        localStorage.setItem(KEY.channels, JSON.stringify(channels));
+      }
+      renderChips();
+      closeModal();
+      toast('Sigla adicionada!');
     }
 
     function openAddQuickModal() {
       openModal(
-        '📌 Adicionar Contato ou Link Rápido',
-        `
-          <div class="field">
-            <label>Título</label>
-            <input type="text" id="newQTitle" placeholder="Ex: WhatsApp Suporte ou E-mail">
-          </div>
-          <div class="field">
-            <label>Link, E-mail ou Telefone</label>
-            <input type="text" id="newQVal" placeholder="Ex: https://... ou contato@...">
-          </div>
-        `,
-        `
-          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">Cancelar</button>
-          <button type="button" class="btn btn-emerald btn-sm" onclick="saveNewQuickItem()">Salvar</button>
-        `
+        'Adicionar Link Original',
+        `<label class="small">Título</label><input type="text" id="nqT" placeholder="Ex: Suporte WhatsApp" style="margin-bottom:10px;">
+         <label class="small">URL ou texto</label><input type="text" id="nqV" placeholder="https://...">`,
+        `<button type="button" class="btn btn-sec btn-sm" onclick="closeModal()">Cancelar</button>
+         <button type="button" class="btn btn-green btn-sm" onclick="saveQuick()">Salvar</button>`
       );
     }
 
-    function saveNewQuickItem() {
-      const title = document.getElementById('newQTitle').value.trim();
-      const value = document.getElementById('newQVal').value.trim();
-      if (!title || !value) return showToast('Preencha todos os campos.');
+    function saveQuick() {
+      const title = document.getElementById('nqT').value.trim();
+      const value = document.getElementById('nqV').value.trim();
+      if (!title || !value) return toast('Preencha os campos.');
       quickItems.push({ id: 'q_' + Date.now(), title, value });
-      localStorage.setItem(STORAGE.quick, JSON.stringify(quickItems));
-      renderQuickItems();
+      localStorage.setItem(KEY.quick, JSON.stringify(quickItems));
+      renderQuick();
       closeModal();
-      showToast('Item salvo!');
+      toast('Salvo!');
     }
 
     ['ghOwner', 'ghRepo', 'ghToken'].forEach(id => {
-      document.getElementById(id).addEventListener('input', saveCredentials);
-      document.getElementById(id).addEventListener('change', saveCredentials);
+      document.getElementById(id).addEventListener('input', saveCreds);
+      document.getElementById(id).addEventListener('change', saveCreds);
     });
 
-    loadAllState();
+    loadState();
   </script>
 </body>
 </html>
